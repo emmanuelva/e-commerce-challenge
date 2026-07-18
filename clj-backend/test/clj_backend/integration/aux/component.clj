@@ -1,0 +1,25 @@
+(ns clj-backend.integration.aux.component
+  (:require [clj-backend.core]
+            [clojure.string :as str]
+            [clojure.test :refer :all]
+            [com.stuartsierra.component :as component])
+  (:import (java.net ServerSocket)))
+
+(defmacro with-system
+  [[bound-var binding-expr] & body]
+  `(let [~bound-var (component/start ~binding-expr)]
+     (try
+       ~@body
+       (finally
+         (component/stop ~bound-var)))))
+
+(defn sut->url
+  [sut path]
+  (str/join ["http://localhost:"
+             (-> sut :pedestal-component :config :server :port)
+             path]))
+
+(defn get-free-port
+  []
+  (with-open [socket (ServerSocket. 0)]
+    (.getLocalPort socket)))
