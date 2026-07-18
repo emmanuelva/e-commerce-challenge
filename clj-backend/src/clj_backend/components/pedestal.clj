@@ -9,6 +9,9 @@
 
 (def url-for (route/url-for-routes (route/expand-routes clj-backend.routes/routes)))
 
+(def content-negotiation-interceptor
+  (content-negotiation/negotiate-content ["application/json"]))
+
 (defrecord PedestalComponent
   [config
    in-memory-state-component]
@@ -23,6 +26,8 @@
                       :router :map-tree
                       :secure-headers {:content-security-policy-settings {:object-src "none"}}}
                      (conn/with-default-interceptors)
+                     (update :interceptors concat
+                             [content-negotiation-interceptor])
                      (conn/with-routes clj-backend.routes/routes)
                      (hk/create-connector nil)
                      (conn/start!))]
