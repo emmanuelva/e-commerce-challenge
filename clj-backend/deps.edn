@@ -1,5 +1,6 @@
 {:paths ["src" "dev" "resources"]
  :deps {cheshire/cheshire               {:mvn/version "6.2.0"}
+        clj-http/clj-http               {:mvn/version "3.13.1"}
         io.pedestal/pedestal.service    {:mvn/version "0.8.1"}
         io.pedestal/pedestal.route      {:mvn/version "0.8.1"}
         io.pedestal/pedestal.http-kit   {:mvn/version "0.8.1"}

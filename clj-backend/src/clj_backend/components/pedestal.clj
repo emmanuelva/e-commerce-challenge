@@ -7,6 +7,8 @@
             [io.pedestal.interceptor :as interceptor]
             [io.pedestal.http.content-negotiation :as content-negotiation]))
 
+(def url-for (route/url-for-routes (route/expand-routes clj-backend.routes/routes)))
+
 (defrecord PedestalComponent
   [config
    in-memory-state-component]
