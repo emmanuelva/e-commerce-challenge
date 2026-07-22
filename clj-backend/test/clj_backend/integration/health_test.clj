@@ -7,7 +7,7 @@
 
 (deftest health-test
   (aux.component/with-system
-    [sut (clj-backend.core/app-system {:server {:port (aux.component/get-free-port)}})]
+    [sut (clj-backend.core/app-system (aux.component/test-config))]
     (testing "that health endpoint returns a valid response"
       (is (= {:body   "{\"status\":\"OK\"}"
               :status 200}

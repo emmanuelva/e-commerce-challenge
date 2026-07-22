@@ -1,5 +1,6 @@
 (ns clj-backend.integration.aux.component
-  (:require [clj-backend.core]
+  (:require [clj-backend.config :as config]
+            [clj-backend.core]
             [clojure.string :as str]
             [clojure.test :refer :all]
             [com.stuartsierra.component :as component])
@@ -23,3 +24,7 @@
   []
   (with-open [socket (ServerSocket. 0)]
     (.getLocalPort socket)))
+
+(defn test-config
+  []
+  (assoc-in (config/system-config) [:server :port] (get-free-port)))
